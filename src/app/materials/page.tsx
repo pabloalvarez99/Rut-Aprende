@@ -45,123 +45,148 @@ export default function MaterialsPage() {
 	};
 
 	return (
-		<main className="max-w-7xl mx-auto p-6">
-			<div className="mb-6">
-				<h1 className="text-3xl font-bold text-gray-900 mb-2">Contenido Educativo Oficial</h1>
-				<p className="text-gray-600">Accede al material oficial del Ministerio de Educación y DEMRE</p>
-			</div>
-
-			<div className="grid lg:grid-cols-4 gap-6">
-				<div className="lg:col-span-1 space-y-6">
-					<div className="bg-white rounded-lg border p-4">
-						<LevelSelector 
-							selectedLevel={selectedLevel}
-							onLevelSelect={setSelectedLevel}
-						/>
-					</div>
-					
-					<div className="bg-white rounded-lg border p-4">
-						<SubjectSelector 
-							selectedSubject={selectedSubject}
-							onSubjectSelect={setSelectedSubject}
-						/>
-					</div>
-					
-					{(selectedLevel || selectedSubject) && (
-						<button 
-							onClick={() => {
-								setSelectedLevel("");
-								setSelectedSubject("");
-							}}
-							className="w-full p-2 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200"
-						>
-							🔄 Limpiar filtros
-						</button>
-					)}
-				</div>
-
-				<div className="lg:col-span-3">
-					<div className="bg-white rounded-lg border">
-						<div className="p-4 border-b">
-							<h2 className="text-xl font-semibold">
-								{selectedLevel || selectedSubject 
-									? `${selectedLevelName} ${selectedSubjectName}`.trim() 
-									: "Todos los materiales"
-								}
-							</h2>
-							<p className="text-sm text-gray-600 mt-1">
-								{filteredMaterials.length} materiales encontrados
+		<div className="min-h-screen bg-gray-50">
+			<div className="bg-white border-b">
+				<div className="max-w-7xl mx-auto p-6">
+					<div className="flex items-center justify-between">
+						<div>
+							<h1 className="text-3xl font-bold text-gray-900 mb-2">
+								📚 Contenido Educativo Oficial
+							</h1>
+							<p className="text-gray-600">
+								Material del Ministerio de Educación y DEMRE
 							</p>
 						</div>
+						<a 
+							href="/"
+							className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+						>
+							← Volver al inicio
+						</a>
+					</div>
+				</div>
+			</div>
 
-						<div className="p-4">
-							{filteredMaterials.length === 0 ? (
-								<div className="text-center py-8 text-gray-500">
-									<p>No hay materiales disponibles para esta selección.</p>
-									<p className="text-sm mt-2">Selecciona un nivel o asignatura diferente.</p>
-								</div>
-							) : (
-								<div className="space-y-4">
-									{filteredMaterials.map((material) => (
-										<div key={material.id} className="border rounded-lg p-4 hover:shadow-sm transition-shadow">
-											<div className="flex items-start justify-between">
-												<div className="flex-1">
-													<h3 className="font-semibold text-gray-900 mb-1">
-														{material.title}
-														{material.isBasal && <span className="ml-2 text-xs bg-red-100 text-red-700 px-2 py-1 rounded">BASAL</span>}
-													</h3>
-													<p className="text-gray-600 text-sm mb-3">{material.description}</p>
-													
-													<div className="flex flex-wrap gap-2 text-xs">
-														<span className="bg-blue-100 text-blue-800 px-2 py-1 rounded">
-															{getLevelById(material.level)?.name}
-														</span>
-														<span className="bg-green-100 text-green-800 px-2 py-1 rounded">
-															{getSubjectById(material.subject)?.name}
-														</span>
-														<span className="bg-purple-100 text-purple-800 px-2 py-1 rounded">
-															{getContentTypeLabel(material.contentType)}
-														</span>
-														<span className="bg-orange-100 text-orange-800 px-2 py-1 rounded">
-															{getSourceLabel(material.source)}
-														</span>
-														{material.year && (
-															<span className="bg-gray-100 text-gray-700 px-2 py-1 rounded">
-																{material.year}
+			<div className="max-w-7xl mx-auto p-6">
+				<div className="grid lg:grid-cols-4 gap-6">
+					<div className="lg:col-span-1 space-y-6">
+						<div className="bg-white rounded-lg border shadow-sm p-4">
+							<LevelSelector 
+								selectedLevel={selectedLevel}
+								onLevelSelect={setSelectedLevel}
+							/>
+						</div>
+						
+						<div className="bg-white rounded-lg border shadow-sm p-4">
+							<SubjectSelector 
+								selectedSubject={selectedSubject}
+								onSubjectSelect={setSelectedSubject}
+							/>
+						</div>
+						
+						{(selectedLevel || selectedSubject) && (
+							<button 
+								onClick={() => {
+									setSelectedLevel("");
+									setSelectedSubject("");
+								}}
+								className="w-full p-3 text-sm bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium"
+							>
+								🔄 Limpiar filtros
+							</button>
+						)}
+					</div>
+
+					<div className="lg:col-span-3">
+						<div className="bg-white rounded-lg border shadow-sm">
+							<div className="p-6 border-b bg-gray-50 rounded-t-lg">
+								<h2 className="text-xl font-semibold text-gray-900">
+									{selectedLevel || selectedSubject 
+										? `${selectedLevelName} ${selectedSubjectName}`.trim() 
+										: "Todos los materiales disponibles"
+									}
+								</h2>
+								<p className="text-sm text-gray-600 mt-1">
+									{filteredMaterials.length} materiales encontrados
+								</p>
+							</div>
+
+							<div className="p-6">
+								{filteredMaterials.length === 0 ? (
+									<div className="text-center py-12 text-gray-500">
+										<div className="text-4xl mb-4">📚</div>
+										<p className="text-lg font-medium mb-2">No hay materiales disponibles</p>
+										<p className="text-sm">Selecciona un nivel o asignatura diferente.</p>
+									</div>
+								) : (
+									<div className="space-y-6">
+										{filteredMaterials.map((material) => (
+											<div key={material.id} className="border rounded-lg p-6 hover:shadow-md transition-shadow bg-white">
+												<div className="flex items-start justify-between">
+													<div className="flex-1">
+														<h3 className="font-semibold text-gray-900 mb-2 text-lg">
+															{material.title}
+															{material.isBasal && (
+																<span className="ml-2 text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full font-medium">
+																	BASAL
+																</span>
+															)}
+														</h3>
+														<p className="text-gray-600 text-sm mb-4 leading-relaxed">
+															{material.description}
+														</p>
+														
+														<div className="flex flex-wrap gap-2 text-xs mb-4">
+															<span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-medium">
+																{getLevelById(material.level)?.name}
 															</span>
-														)}
+															<span className="bg-green-100 text-green-800 px-3 py-1 rounded-full font-medium">
+																{getSubjectById(material.subject)?.name}
+															</span>
+															<span className="bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-medium">
+																{getContentTypeLabel(material.contentType)}
+															</span>
+															<span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full font-medium">
+																{getSourceLabel(material.source)}
+															</span>
+															{material.year && (
+																<span className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full font-medium">
+																	{material.year}
+																</span>
+															)}
+														</div>
 													</div>
 												</div>
-											</div>
 
-											<div className="flex gap-2 mt-4">
-												<a 
-													href={material.url} 
-													target="_blank" 
-													rel="noopener noreferrer"
-													className="bg-blue-600 text-white px-4 py-2 rounded text-sm hover:bg-blue-700 transition-colors"
-												>
-													🌐 Ver online
-												</a>
-												{material.pdfUrl && (
+												<div className="flex gap-3 pt-4 border-t">
 													<a 
-														href={material.pdfUrl} 
+														href={material.url} 
 														target="_blank" 
 														rel="noopener noreferrer"
-														className="bg-red-600 text-white px-4 py-2 rounded text-sm hover:bg-red-700 transition-colors"
+														className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors font-medium flex items-center gap-2"
 													>
-														📄 Descargar PDF
+														🌐 Ver contenido oficial
 													</a>
-												)}
+													{material.pdfUrl && (
+														<a 
+															href={material.pdfUrl} 
+															target="_blank" 
+															rel="noopener noreferrer"
+															className="bg-red-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-700 transition-colors font-medium flex items-center gap-2"
+														>
+															📄 Descargar PDF
+														</a>
+													)}
+												</div>
 											</div>
-										</div>
-									))}
-								</div>
-							)}
+										))}
+									</div>
+								)}
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-		</main>
+		</div>
 	);
 } 

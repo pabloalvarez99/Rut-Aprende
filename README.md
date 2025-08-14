@@ -1,5 +1,6 @@
 # Rut Aprende
 
+Aplicación móvil para acceder al contenido educativo oficial de Chile por RUT.
 MVP con Next.js 14 (App Router), Firebase y Vercel.
 
 ## Configuración
